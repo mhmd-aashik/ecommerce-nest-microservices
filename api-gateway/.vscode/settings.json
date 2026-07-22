@@ -1,0 +1,4 @@
+{
+  "typescript.tsdk": "api-gateway/node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true
+}
