@@ -5,25 +5,20 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
 
 @Module({
   imports: [
-    // ClientsModule.register([
-    //   {
-    //     name: 'PRODUCT_SERVICE',
-    //     transport: Transport.TCP,
-    //     options: {
-    //       host: 'localhost',
-    //       port: 4001,
-    //     },
-    //   },
-    // ]),
     ClientsModule.register([
       {
         name: 'PRODUCT_SERVICE',
-        transport: Transport.RMQ,
+        transport: Transport.KAFKA,
         options: {
-          urls: ['amqp://guest:guest@localhost:5672'],
-          queue: 'products_queue',
-          queueOptions: {
-            durable: false,
+          client: {
+            clientId: 'api-gateway',
+            brokers: ['localhost:9092'],
+          },
+          consumer: {
+            groupId: 'api-gateway-consumer',
+          },
+          subscribe: {
+            fromBeginning: true,
           },
         },
       },

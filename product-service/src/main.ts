@@ -5,25 +5,20 @@ import { MicroserviceOptions, Transport } from '@nestjs/microservices';
 async function bootstrap() {
   const app = await NestFactory.createMicroservice<MicroserviceOptions>(
     AppModule,
-    // {
-    //   transport: Transport.TCP,
-    //   options: {
-    //     host: 'localhost',
-    //     port: 4001,
-    //   },
-    // },
     {
-      transport: Transport.RMQ,
+      transport: Transport.KAFKA,
       options: {
-        urls: ['amqp://guest:guest@localhost:5672'],
-        queue: 'products_queue',
-        queueOptions: {
-          durable: false,
+        client: {
+          clientId: 'product-service',
+          brokers: ['localhost:9092'],
+        },
+        consumer: {
+          groupId: 'product-consumer',
         },
       },
     },
   );
   await app.listen();
-  console.log('Product Service is running on port 4001');
+  console.log('Product Service is listening on Kafka');
 }
 void bootstrap();

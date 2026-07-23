@@ -1,14 +1,19 @@
-import { Controller, Get, Inject } from '@nestjs/common';
+import { Controller, Get, Inject, OnModuleInit } from '@nestjs/common';
 import { AppService } from './app.service';
-import { ClientProxy } from '@nestjs/microservices';
+import { ClientKafka } from '@nestjs/microservices';
 
 @Controller()
-export class AppController {
+export class AppController implements OnModuleInit {
   constructor(
     private readonly appService: AppService,
     @Inject('PRODUCT_SERVICE')
-    private readonly productClient: ClientProxy,
+    private readonly productClient: ClientKafka,
   ) {}
+
+  async onModuleInit() {
+    this.productClient.subscribeToResponseOf('get_products');
+    await this.productClient.connect();
+  }
 
   @Get()
   getHello(): string {
