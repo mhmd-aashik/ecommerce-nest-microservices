@@ -5,13 +5,26 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
 
 @Module({
   imports: [
+    // ClientsModule.register([
+    //   {
+    //     name: 'PRODUCT_SERVICE',
+    //     transport: Transport.TCP,
+    //     options: {
+    //       host: 'localhost',
+    //       port: 4001,
+    //     },
+    //   },
+    // ]),
     ClientsModule.register([
       {
         name: 'PRODUCT_SERVICE',
-        transport: Transport.TCP,
+        transport: Transport.RMQ,
         options: {
-          host: 'localhost',
-          port: 4001,
+          urls: ['amqp://guest:guest@localhost:5672'],
+          queue: 'products_queue',
+          queueOptions: {
+            durable: false,
+          },
         },
       },
     ]),
